@@ -160,6 +160,13 @@ export function SpeakingPage({ lang }: { lang: Lang }) {
         <h3 className="sp-more">{t.watch.more}</h3>
         <div className="sp-wall">
           <Player
+            shape="tall"
+            item={t.watch.launchpad}
+            src={M.launchpadClip}
+            poster={M.launchpadPoster}
+            play={t.watch.play}
+          />
+          <Player
             shape="wide"
             item={t.watch.cbc}
             src={M.cbcClip}

@@ -19,6 +19,8 @@ export const SPEAKING_MEDIA = {
   asharqPoster: `${IMG}/tv-asharq-bloomberg-poster.jpg`,
   pitchClip: `${MEDIA}/pitch-demo-day.mp4`,
   pitchPoster: `${IMG}/pitch-demo-day.jpg`,
+  launchpadClip: `${MEDIA}/launchpad-panel.mp4`,
+  launchpadPoster: `${IMG}/launchpad-panel.jpg`,
   tiktokClip: `${MEDIA}/tiktok-stage.mp4`,
   tiktokPoster: `${IMG}/tiktok-stage.jpg`,
   pitchPress: `${IMG}/pitch-press.jpg`,
@@ -110,6 +112,7 @@ export type SpeakingCopy = {
     ais: Film;
     more: string;
     play: string;
+    launchpad: Screen;
     tiktok: Screen;
     cbc: Screen;
     asharq: Screen;
@@ -256,6 +259,13 @@ export const SPEAKING: Record<Lang, SpeakingCopy> = {
       },
       more: "On TV and earlier stages",
       play: "Play",
+      launchpad: {
+        name: "LaunchPad Expo 3",
+        sub: "Panel moderator, Cairo, November 2026",
+        line: "«Would an investor back your business? What due diligence really takes», with Falak Startups, Paymob, Outreach Egypt and Value Makers Studio.",
+        length: "1:30",
+        links: [],
+      },
       tiktok: {
         name: "TikTok Family Academy Egypt",
         sub: "Moderator and speaker, November 2025",
@@ -310,6 +320,11 @@ export const SPEAKING: Record<Lang, SpeakingCopy> = {
           where: "KEMET-X, Pyramids of Giza",
           what: "Moderating the panel «Building in Public: How Tech Creators Are Changing Who Gets to Learn»",
           next: true,
+        },
+        {
+          when: "Nov 2026",
+          where: "LaunchPad Expo 3, Cairo",
+          what: "Moderated the panel «Reaching New Heights: Would an Investor Back Your Business? What Due Diligence Really Takes»",
         },
         {
           when: "Nov 2026",
@@ -581,6 +596,13 @@ export const SPEAKING: Record<Lang, SpeakingCopy> = {
       },
       more: "في التلفزيون، ومسارح قبل كده",
       play: "شغّل",
+      launchpad: {
+        name: "LaunchPad Expo 3",
+        sub: "مدير panel، القاهرة، نوفمبر 2026",
+        line: "«هل الـinvestor هيستثمر في الـbusiness بتاعك؟ وإيه اللي الـdue diligence بيدوّر عليه فعلاً؟»، مع Falak Startups وPaymob وOutreach Egypt وValue Makers Studio.",
+        length: "1:30",
+        links: [],
+      },
       tiktok: {
         name: "TikTok Family Academy مصر",
         sub: "أدرت الـ panel واتكلمت، نوفمبر 2025",
@@ -635,6 +657,11 @@ export const SPEAKING: Record<Lang, SpeakingCopy> = {
           where: "KEMET-X، أهرامات الجيزة",
           what: "هدير panel «Building in Public: How Tech Creators Are Changing Who Gets to Learn»",
           next: true,
+        },
+        {
+          when: "نوفمبر 2026",
+          where: "LaunchPad Expo 3، القاهرة",
+          what: "أدرت panel «Reaching New Heights: Would an Investor Back Your Business? What Due Diligence Really Takes»",
         },
         {
           when: "نوفمبر 2026",
