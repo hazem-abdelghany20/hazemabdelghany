@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 # Hazem's own page, not part of the site.
 Disallow: /log-desk/
+Disallow: /training/
 
 Sitemap: https://hazemabdelghany.com/sitemap.xml

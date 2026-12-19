@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training week</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Weekly gym and rehab board: push, pull, legs, run day, chest/back and shoulders, with a demo video under every exercise.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121314);--ink:light-dark(#141414,#f1f1f1);--soft:light-dark(#5b5f66,#a7abb2);
+--line:light-dark(#e4e5e8,#2a2c30);--card:light-dark(#f6f6f7,#1b1d20);
+--red:#d7262e;--blue:#1f5fc8;--yellow:#f2c230;--green:#2f9a4b;--black:light-dark(#202226,#3a3d43);--grey:light-dark(#9aa0a8,#5c6168)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--red);color:#fff}
+header h1{font-size:clamp(36px,6vw,52px)}
+header p{margin:6px 0 0;max-width:62ch;opacity:.92}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px}
+.days a{display:flex;flex-direction:column;justify-content:space-between;min-height:96px;padding:10px;border-radius:10px;
+background:rgba(255,255,255,.12);color:#fff;text-decoration:none;border:2px solid transparent}
+.days a b{font:800 20px/1 "Barlow Condensed",sans-serif}
+.days a span{font-size:13px;line-height:1.25}
+.days a i{display:block;width:28px;height:28px;border-radius:50%;border:5px solid rgba(255,255,255,.85)}
+.days a.rest i{border-color:rgba(255,255,255,.45)}
+.days a[aria-current=true]{background:#fff;color:#141414;border-color:#fff}
+.days a[aria-current=true] i{border-color:currentColor}
+.days a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:620px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}.days a{min-height:78px}}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.rules div{background:rgba(0,0,0,.18);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4}
+.rules b{display:block;font-size:15px}
+@media(max-width:720px){.rules{grid-template-columns:1fr}}
+.dayhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.plate{width:46px;height:46px;border-radius:50%;border:9px solid var(--c);flex:none}
+.dayhead h2{font-size:clamp(32px,5vw,46px)}
+.dayhead p{margin:0;color:var(--soft);flex-basis:100%}
+section.block{margin-top:28px}
+section.block h3{font-size:26px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+section.block h3 small{font:500 14px Inter,sans-serif;color:var(--soft)}
+details{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:10px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:28px;height:28px;transition:transform .15s}
+details[open] summary svg{transform:rotate(90deg)}
+summary .n{font-weight:600}
+summary .d{color:var(--soft);font-weight:500;white-space:nowrap}
+summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+.body{padding:0 0 16px 40px}
+.why{color:var(--soft);font-size:15px;margin:0 0 10px}
+.vid{margin:0 0 12px}
+.vid .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vid.short .frame{aspect-ratio:9/16;max-width:320px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid a{display:inline-block;margin-top:6px;font-size:14px;color:var(--soft)}
+.novid{color:var(--soft);font-size:14px;margin:0}
+@media(max-width:600px){.body{padding-left:0}summary{grid-template-columns:24px minmax(0,1fr) auto;gap:10px}}
+@media(prefers-reduced-motion:reduce){summary svg{transition:none}}
+.paused{background:var(--card)}
+.paused ul{columns:2 260px;margin:10px 0 0;padding-left:20px}
+.paused li{margin:4px 0}
+.paused h2{font-size:30px}
+.foot{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Training week</h1>
+  <p>Push · Pull · Legs · Run · Chest/Back + Shoulders. Five days, with knee, shoulder and elbow rehab built into every warm-up. Tap a day, then tap any exercise to watch how it's done.</p>
+  <nav class="days" id="days" aria-label="Days of the week"></nav>
+  <div class="rules">
+   <div><b>Pain rule</b>Up to 3/10 during a set. Back to normal by next morning. Worse next morning = that exercise goes lighter next time.</div>
+   <div><b>Knee brake</b>Knee swollen or stiff in the morning = no running or jumping that day. Strength work only.</div>
+   <div><b>Red flags</b>Elbow pops and bruises · shoulder pain wakes you every night · knee locks or gives way. Stop and see a doctor.</div>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap" id="day"></div>
+</main>
+
+<section class="band paused">
+ <div class="wrap">
+  <h2>Paused until the Tue Jan 19 check</h2>
+  <ul>
+   <li>Dips</li><li>Front lever and back lever</li><li>Muscle-ups and their drills</li><li>Chin-ups (palms toward you)</li>
+   <li>Heavy palm-up curls, preacher curls</li><li>Overhead barbell press, handstand push-ups</li><li>Anything behind the neck</li><li>Cutting, pivoting, football</li>
+  </ul>
+  <p class="foot">Knee tests on Legs day before lifting: Tue Dec 29 · Tue Jan 19 · Tue Feb 9. Single-leg leg extension 10-rep max each leg, single-leg hop for distance (best of 3), eyes-closed balance. Demo videos are from YouTube creators; if one says something that clashes with this page, this page wins.</p>
+ </div>
+</section>
+
+<script>
+{
+const V={
+ erIso:['xZKlQlkAeZA'],sideER:['20v3G-odF5c'],face:['eTCBSFlCJ_s'],cuffWarm:['ZOOTdrqGEQM'],
+ elbIso:['-sTQ3sCcp4o',1],elb9:['40gDhZLhGzQ'],elb3:['63N_0rzD3KI'],sup:['vcMJaztheRs'],ecc:['s3myFH0kx7M'],
+ balance:['gJfaWFx955Q'],ybal:['-v6AHXlUFII'],pogo:['Y-lgjhvko7g'],plyo:['24vTemdHiqY'],land:['Ou1UgMO-6c4'],drop:['dPj88DfrCeQ'],
+ e3:['IvGwMEdBiY4'],run:['oWDulwmDJPI'],spanish:['ifBljLvfb3U'],hang:['r5uzh_sIaFA'],knee10:['AGnPPbSEs7U'],hips:['wnFTIPhNySI'],
+ scap:['MbsgxjPMM0Q'],pup:['7ISH0zz9XcM'],er90:['vvkPr6kQ3Qg'],proneY:['DQFTp5n0uh0'],
+ incline:['wylLNWkY1MI'],flat:['M0tN99QgPyU'],landmine:['TY_zsi0kOyI'],fly:['XNf6TBErGys'],lateral:['Y29xKcze8Ik'],pushdown:['vPeQu_L-1n0'],
+ npull:['8klSksDvNl4'],opull:['XB2K1KC5Pg8'],csrow:['ro2vfHfD0DQ'],sarow:['fURsHPHgssI'],pulldown:['lmmShS3KLB4'],rdfly:['EA7u4Q_8HQ0'],
+ hammer:['zC3nLlEvin4'],rcurl:['aIrvcBlNHBA'],cablerow:['OeLb503NZHk'],
+ legext:['TxXH-0HPD2s'],goblet:['1naZfu0lCiw'],legpress:['P-FZknD_DxM'],split:['VPhhE6bBzZE'],rdl:['jDoFx1usXfk'],curl:['SbSNUXPRkc8'],calf:['MSTU5TNOqn8']
+};
+
+const WARM=[
+ {n:'Bike, easy',d:'5 min'},
+ {n:'Shoulder ER isometric: back of hand into a doorframe, elbow at your side',d:'5 × 30 s',why:'Left shoulder. About 60% effort. Calms pain before you press.',v:['erIso','cuffWarm']},
+ {n:'Side-lying dumbbell external rotation',d:'3 × 15',why:'Left shoulder. Light, slow, elbow pinned to your side.',v:['sideER']},
+ {n:'Face pull, rope to the eyes, thumbs rotate back',d:'3 × 15',why:'Shoulder and upper back.',v:['face']},
+ {n:'Elbow isometric curl hold at 90°, palm up',d:'5 × 45 s',why:'Right elbow. Pull against a fixed bar or a dumbbell too heavy to lift, ~70% effort. Pain should ease during the set.',v:['elbIso','elb9']},
+ {n:'Supination with a hammer: palm down → palm up, slow',d:'3 × 12',why:'Right elbow. Hold the handle higher to make it easier.',v:['sup']},
+ {n:'Single-leg balance, operated leg, eyes closed',d:'2 × 30 s',why:'Knee. Target is 30 s clean.',v:['balance']},
+ {n:'Pogo hops, both legs',d:'2 × 20',why:'Knee. Quick, quiet, stiff ankles. Skip if the knee is swollen.',v:['pogo']}
+];
+const RUNFIN={n:'Run finisher, flat treadmill',d:'10–15 min',why:'One step easier than your last Run day on the running ramp.',v:['run']};
+
+const DAYS=[
+ {k:'sat',name:'Sat',title:'Push',c:'var(--red)',sub:'Chest, shoulders, triceps',warm:1,
+  rehab:[
+   {n:'Scaption raise: thumbs up, arms 30° forward, to shoulder height',d:'3 × 12',why:'Left shoulder. Light.',v:['scap']},
+   {n:'Push-up plus: push the floor away at the top',d:'3 × 12',why:'Serratus, keeps the shoulder blade moving well.',v:['pup']}],
+  lifts:[
+   {n:'Incline dumbbell press, neutral grip',d:'4 × 6–8',why:'Elbows about 45° from your body.',v:['incline']},
+   {n:'Flat dumbbell bench',d:'3 × 8–10',v:['flat']},
+   {n:'Landmine press, one arm',d:'3 × 8 each',why:'Instead of overhead press while overhead hurts.',v:['landmine']},
+   {n:'Cable fly, short range',d:'3 × 12',v:['fly']},
+   {n:'Lateral raise',d:'3 × 15',why:'To shoulder height, thumbs slightly up.',v:['lateral']},
+   {n:'Rope pushdown',d:'3 × 12',v:['pushdown']}],
+  fin:[RUNFIN]},
+ {k:'sun',name:'Sun',title:'Pull',c:'var(--blue)',sub:'Back, biceps, rear delts',warm:1,
+  rehab:[
+   {n:'Eccentric curl: lift with both hands, lower with the right only, 4 s',d:'3 × 10',why:'Right elbow. Hammer grip in weeks 1–2, palm up from week 3. Pain ≤ 3.',v:['ecc','elb3']}],
+  lifts:[
+   {n:'Pull-up, neutral grip',d:'4 × 6–8',why:'No chin-ups.',v:['npull']},
+   {n:'Chest-supported row',d:'4 × 8–10',v:['csrow']},
+   {n:'Single-arm dumbbell row',d:'3 × 10 each',v:['sarow']},
+   {n:'Lat pulldown, neutral grip',d:'3 × 10–12',v:['pulldown']},
+   {n:'Rear-delt fly',d:'3 × 15',v:['rdfly']},
+   {n:'Hammer curl, light',d:'3 × 12',why:'Arm finisher. Elbow pain ≤ 3.',v:['hammer']},
+   {n:'Reverse curl, EZ bar',d:'3 × 12',why:'Palms down: trains the arm without loading the biceps tendon.',v:['rcurl']}],
+  fin:[]},
+ {k:'mon',name:'Mon',title:'Rest',c:'var(--grey)',sub:'Recovery + 10-minute micro block at home',rest:1},
+ {k:'tue',name:'Tue',title:'Legs',c:'var(--yellow)',sub:'Heavy legs + the full knee block',warm:1,
+  rehab:[
+   {n:'Landing ladder',d:'~10 min',why:'Weeks 1–2: two legs (squat jump and stick 3 × 5, drop landing from 20 cm 3 × 5). Weeks 3–4: one leg (hop and stick 3 × 5, side-to-side line hops 3 × 10). Weeks 5–8: hops for distance, triple hop practice. Move up only after a clean week.',v:['plyo','land','drop']},
+   {n:'Spanish squat hold, band behind the knees',d:'3 × 45 s',why:'Quads under load with low knee stress.',v:['spanish']},
+   {n:'Y-balance reach, operated leg standing',d:'3 × 5 each way',v:['ybal']}],
+  lifts:[
+   {n:'Single-leg leg extension',d:'4 × 8–12',why:'Operated leg first, then match it on the good leg. Write both loads: the gap is your quad score.',v:['legext']},
+   {n:'Goblet squat to a box',d:'3 × 8',why:'Box at parallel. Back squat returns after the Jan 19 test if quads ≥ 85%.',v:['goblet']},
+   {n:'Leg press',d:'3 × 10',why:'Full range you control.',v:['legpress']},
+   {n:'Rear-foot-elevated split squat',d:'3 × 8 each',v:['split']},
+   {n:'Romanian deadlift',d:'3 × 8',why:'Start ~60 kg; you own 100 × 10.',v:['rdl']},
+   {n:'Leg curl',d:'3 × 10–12',why:'Graft site. Nordic lowers (band-assisted) from week 4.',v:['curl']},
+   {n:'Single-leg calf raise',d:'3 × 15',v:['calf']}],
+  fin:[]},
+ {k:'wed',name:'Wed',title:'Run day',c:'var(--green)',sub:'The one stand-alone run of the week',
+  rehab:[
+   {n:'Bike, easy',d:'5 min'},
+   {n:'Single-leg balance + pogo hops',d:'2 × 30 s · 2 × 20',v:['balance','pogo']},
+   {n:'Running ramp, flat treadmill',d:'20–30 min',why:'1 min run / 1 min walk × 10 → 2/1 × 7 → 3/1 × 5 → 5/1 × 4 → 20 min continuous → 30 min. One step up only after a run with no swelling or pain next morning. Straight lines only.',v:['run','e3']},
+   {n:'Knee routine',d:'10 min',v:['knee10']},
+   {n:'90/90 hip switches',d:'2 × 10',v:['hips']},
+   {n:'Prone hang, 2 kg at the ankle',d:'5–10 min',why:'Keeps the knee fully straight.',v:['hang']}],
+  lifts:[],fin:[]},
+ {k:'thu',name:'Thu',title:'Chest/Back + Shoulders',c:'var(--black)',sub:'Upper body volume, shoulder focus',warm:1,
+  rehab:[
+   {n:'Cable external rotation with the arm out at 90°',d:'3 × 12',why:'Left shoulder. From week 3; weeks 1–2 do the side-lying version again.',v:['er90']},
+   {n:'Prone Y raise',d:'3 × 10',why:'Light, thumbs up.',v:['proneY']}],
+  lifts:[
+   {n:'Dumbbell bench, neutral grip',d:'4 × 6–8',why:'Pain ≤ 3.',v:['flat']},
+   {n:'Pull-up, overhand or neutral',d:'4 × 6–8',v:['opull']},
+   {n:'Seated cable row',d:'3 × 10',v:['cablerow']},
+   {n:'Cable fly',d:'3 × 12',v:['fly']},
+   {n:'Lateral raise',d:'4 × 15',v:['lateral']},
+   {n:'Rear-delt fly',d:'3 × 15',v:['rdfly']},
+   {n:'Landmine press',d:'3 × 8 each',v:['landmine']}],
+  fin:[RUNFIN]},
+ {k:'fri',name:'Fri',title:'Rest',c:'var(--grey)',sub:'Jumaa · walk to 9k steps · 10-minute micro block',rest:1}
+];
+const MICRO=[
+ {n:'Shoulder ER isometric at a doorframe',d:'5 × 30 s',v:['erIso']},
+ {n:'Elbow isometric curl hold at 90°',d:'5 × 45 s',v:['elbIso']},
+ {n:'Prone hang, 2 kg at the ankle',d:'5–10 min',v:['hang']},
+ {n:'Walk',d:'9k steps'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chev='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#d7262e"/><path d="M11 9l8 5-8 5z" fill="#fff"/></svg>';
+const ex=e=>'<details data-v="'+(e.v||[]).join(',')+'"><summary>'+chev+'<span class="n">'+esc(e.n)+'</span><span class="d">'+esc(e.d)+'</span></summary><div class="body">'+(e.why?'<p class="why">'+esc(e.why)+'</p>':'')+'<div class="vids"></div></div></details>';
+const block=(t,s,list)=>list.length?'<section class="block"><h3>'+t+(s?' <small>'+s+'</small>':'')+'</h3>'+list.map(ex).join('')+'</section>':'';
+
+const loadVids=d=>{
+ const box=d.querySelector('.vids');
+ if(box.dataset.done)return;box.dataset.done=1;
+ const keys=d.dataset.v?d.dataset.v.split(','):[];
+ if(!keys.length){box.innerHTML='<p class="novid">No video needed for this one.</p>';return;}
+ box.innerHTML=keys.map(k=>{const [id,short]=V[k];return '<div class="vid'+(short?' short':'')+'"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1" title="Exercise demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Won\u2019t play? Open on YouTube</a></div>';}).join('');
+};
+
+const nav=document.getElementById('days');
+nav.innerHTML=DAYS.map(d=>'<a href="#'+d.k+'" id="tab-'+d.k+'" class="'+(d.rest?'rest':'')+'" aria-current="false"><b>'+d.name+'</b><i></i><span>'+esc(d.title)+'</span></a>').join('');
+
+const show=k=>{
+ const d=DAYS.find(x=>x.k===k)||DAYS[0];
+ for(const a of nav.children)a.setAttribute('aria-current',a.id==='tab-'+d.k?'true':'false');
+ let h='<div class="dayhead"><span class="plate" style="--c:'+d.c+'"></span><h2>'+esc(d.name)+' · '+esc(d.title)+'</h2><p>'+esc(d.sub)+'</p></div>';
+ if(d.rest)h+=block('Micro block','10 min at home',MICRO);
+ else{
+  if(d.warm)h+=block('Warm-up + rehab','~18 min, every gym day, before any lifting',WARM);
+  h+=block(d.warm?'Today\u2019s extra rehab':'The session',d.warm?'between warm-up and lifts':'',d.rehab);
+  h+=block('Main lifts','add load when all sets hit the top of the range clean',d.lifts);
+  h+=block('Finisher','',d.fin);
+ }
+ const el=document.getElementById('day');
+ el.innerHTML=h;
+ for(const det of el.querySelectorAll('details'))det.addEventListener('toggle',()=>{if(det.open)loadVids(det);});
+};
+
+const today=['sun','mon','tue','wed','thu','fri','sat'][new Date().getDay()];
+const route=()=>show((location.hash||'').slice(1)||today);
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
