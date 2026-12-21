@@ -75,7 +75,7 @@ summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-rad
 <header class="band">
  <div class="wrap">
   <h1>Hybrid training week</h1>
-  <p>Five 90-minute training sessions, each ending with cardio. Monday and Friday are recovery days. Tap a day for the timing and exercise demos.</p>
+  <p>Five 90-minute training sessions. Finish upper-body days with easy running or run/walk, legs with an easy bike, and Thursday with your dedicated run. Monday and Friday are recovery days. Tap a day for the timing and exercise demos.</p>
   <nav class="days" id="days" aria-label="Days of the week"></nav>
   <div class="rules">
    <div><b>Next-morning check</b>Keep the planned dose when symptoms are at baseline. If pain or stiffness increases after training, hold progression.</div>
@@ -94,8 +94,8 @@ summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-rad
   <h2>How to progress</h2>
   <ol>
    <li><b>Establish the week.</b> Use the lifting ranges and tendon exercises you already tolerate and have cleared. Keep bike work easy. Record running minutes, landing contacts and your knee's response the next morning.</li>
-   <li><b>Build running first.</b> Start from your last cleared, well-tolerated run or run/walk. After a sports physio checks knee motion, swelling, strength and landing control, build easy duration before pace or a second run.</li>
-   <li><b>Add HYROX stations.</b> Start with bike conditioning. When a station is cleared and tolerated by your knee, shoulder and elbow, practice a controlled bike-to-station transition. Progress to easy run-to-station work before race simulations.</li>
+   <li><b>Build running first.</b> Keep Thursday at your last well-tolerated easy dose. Add the Saturday run finish first and use easy walking on the other upper-body days while you assess the next-morning response. Add the other run finishes one at a time. Hold pace and jump volume steady while you add a run day.</li>
+   <li><b>Add HYROX stations.</b> Use the leg-day bike for low-impact conditioning. When a station is cleared and tolerated by your knee, shoulder and elbow, practice a controlled bike-to-station transition. Progress to easy run-to-station work before race simulations.</li>
   </ol>
   <p><b>Use the time as a budget.</b> Take your usual rest between sets and prioritize the main lifts. Shorten cardio if needed to stay within your current tolerance. The clock does not set your running dose.</p>
   <p><b>Change one thing at a time.</b> Pick lifting load, run duration, landing difficulty or conditioning intensity. Hold the others steady.</p>
@@ -129,7 +129,7 @@ const V={
 };
 
 const WARM=[
- {n:'Bike, easy',d:'5 min'},
+ {n:'Easy walk',d:'5 min'},
  {n:'Shoulder ER isometric: back of hand into a doorframe, elbow at your side',d:'5 × 30 s',why:'Left shoulder. About 60% effort. Calms pain before you press.',v:['erIso','cuffWarm']},
  {n:'Side-lying dumbbell external rotation',d:'3 × 15',why:'Left shoulder. Light, slow, elbow pinned to your side.',v:['sideER']},
  {n:'Face pull, rope to the eyes, thumbs rotate back',d:'3 × 15',why:'Shoulder and upper back.',v:['face']},
@@ -138,6 +138,8 @@ const WARM=[
  {n:'Single-leg balance, operated leg, eyes closed',d:'2 × 30 s',why:'Use the version that is already part of your rehab.',v:['balance']}
 ];
 const EASY_BIKE={n:'Easy bike',d:'Conversational pace',why:'Finish with the bike at a duration you already tolerate. Keep the effort easy, especially after legs.'};
+
+const EASY_RUN={n:'Easy run or run/walk',d:'Conversational pace',why:'Use a flat route. Start with the Saturday finisher. On other upper-body days, use easy walking until you are ready to add another run. Count walk breaks and cooldown in the cardio block.',v:['run']};
 
 const DAYS=[
  {k:'sat',name:'Sat',title:'Push',c:'var(--red)',sub:'Chest, shoulders, triceps',warm:1,
@@ -151,7 +153,7 @@ const DAYS=[
    {n:'Cable fly, short range',d:'3 × 12',v:['fly']},
    {n:'Lateral raise',d:'3 × 15',why:'To shoulder height, thumbs slightly up.',v:['lateral']},
    {n:'Rope pushdown',d:'3 × 12',v:['pushdown']}],
-  fin:[EASY_BIKE]},
+  fin:[EASY_RUN]},
  {k:'sun',name:'Sun',title:'Pull',c:'var(--blue)',sub:'Back, biceps, rear delts',warm:1,
   rehab:[
    {n:'Eccentric curl: lift with both hands, lower with the right only, 4 s',d:'3 × 10',why:'Right elbow. Use the grip and load already prescribed and tolerated.',v:['ecc','elb3']}],
@@ -163,7 +165,7 @@ const DAYS=[
    {n:'Rear-delt fly',d:'3 × 15',v:['rdfly']},
    {n:'Hammer curl, light',d:'3 × 12',why:'Arm finisher. Elbow pain ≤ 3.',v:['hammer']},
    {n:'Reverse curl, EZ bar',d:'3 × 12',why:'Palms down. Use it only if this variation is already tolerated.',v:['rcurl']}],
-  fin:[EASY_BIKE]},
+  fin:[EASY_RUN]},
  {k:'mon',name:'Mon',title:'Recovery',c:'var(--grey)',sub:'An easy walk or familiar mobility',rest:1},
  {k:'tue',name:'Tue',title:'Legs',c:'var(--yellow)',sub:'Lower-body strength, tendon loading and cleared landing practice',warm:1,
   rehab:[
@@ -191,17 +193,16 @@ const DAYS=[
    {n:'Lateral raise',d:'4 × 15',v:['lateral']},
    {n:'Rear-delt fly',d:'3 × 15',v:['rdfly']},
    {n:'Landmine press',d:'3 × 8 each',v:['landmine']}],
-  fin:[EASY_BIKE]},
- {k:'thu',name:'Thu',title:'Run or bike',c:'var(--green)',sub:'90 min · 15 min warm-up · 45 min movement and rehab · 30 min cardio',
+  fin:[EASY_RUN]},
+ {k:'thu',name:'Thu',title:'Run',c:'var(--green)',sub:'90 min · 15 min warm-up · 45 min movement and rehab · 30 min cardio',
   prep:[
-   {n:'Easy bike or walk',d:'Warm-up',why:'Ease into the session at an effort you already tolerate.'},
+   {n:'Easy walk',d:'Warm-up',why:'Ease into the session at an effort you already tolerate.'},
    {n:'Familiar hip mobility',d:'Comfortable range',why:'Stay within your rehab limits.',v:['hips']}],
   rehab:[
    {n:'Current rehab, easy core and controlled movement',d:'Include breaks',why:'Use familiar exercises at their usual dose. The time includes setup and rest. Finish this block early if you have done the planned work.'}],
   lifts:[],
   fin:[
-   {n:'Easy run or run/walk',d:'If cleared',why:'Repeat the last cleared, well-tolerated dose on a flat route. The cardio block includes walk breaks and an easy cooldown. Build easy duration before adding pace.',v:['run','e3']},
-   {n:'Bike alternative',d:'Conversational pace',why:'Use a tolerated bike session if clearance or your running baseline is unclear. This is the starting point for HYROX-style conditioning.'}]},
+   {n:'Easy run or run/walk',d:'Dedicated run',why:'Repeat your last well-tolerated easy dose on a flat route. The cardio block includes walk breaks and an easy cooldown. Hold this dose steady as you add finishers to the week.',v:['run','e3']}]},
  {k:'fri',name:'Fri',title:'Rest',c:'var(--grey)',sub:'Jumaa, family time and rest',rest:1}
 ];
 const RECOVERY=[
@@ -238,7 +239,7 @@ const show=k=>{
   }else{
    h+=block('Movement and rehab','45 min including breaks',d.rehab);
   }
-  h+=block('Cardio finish',d.warm?'20 min reserved':'30 min reserved · choose one',d.fin);
+  h+=block('Cardio finish',d.warm?'20 min reserved':'30 min reserved',d.fin);
  }
  const el=document.getElementById('day');
  el.innerHTML=h;
