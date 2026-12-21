@@ -75,7 +75,7 @@ summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-rad
 <header class="band">
  <div class="wrap">
   <h1>Hybrid training week</h1>
-  <p>Four lifting sessions and one dedicated run or bike day. Tendon work, mobility and landing practice fit into the week. Tap a day for the session and exercise demos.</p>
+  <p>Five 90-minute training sessions, each ending with cardio. Monday and Friday are recovery days. Tap a day for the timing and exercise demos.</p>
   <nav class="days" id="days" aria-label="Days of the week"></nav>
   <div class="rules">
    <div><b>Next-morning check</b>Keep the planned dose when symptoms are at baseline. If pain or stiffness increases after training, hold progression.</div>
@@ -97,6 +97,7 @@ summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-rad
    <li><b>Build running first.</b> Start from your last cleared, well-tolerated run or run/walk. After a sports physio checks knee motion, swelling, strength and landing control, build easy duration before pace or a second run.</li>
    <li><b>Add HYROX stations.</b> Start with bike conditioning. When a station is cleared and tolerated by your knee, shoulder and elbow, practice a controlled bike-to-station transition. Progress to easy run-to-station work before race simulations.</li>
   </ol>
+  <p><b>Use the time as a budget.</b> Take your usual rest between sets and prioritize the main lifts. Shorten cardio if needed to stay within your current tolerance. The clock does not set your running dose.</p>
   <p><b>Change one thing at a time.</b> Pick lifting load, run duration, landing difficulty or conditioning intensity. Hold the others steady.</p>
   <p class="foot"><a href="https://www.youtube.com/watch?v=KqpAYTFsAxs">Tendon training video</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11785408/">Aspetar ACL guideline</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12163282/">Meniscus rehab consensus</a> · <a href="https://hyrox.com/the-fitness-race/">HYROX race format</a></p>
  </div>
@@ -136,7 +137,7 @@ const WARM=[
  {n:'Supination with a hammer: palm down → palm up, slow',d:'3 × 12',why:'Right elbow. Hold the handle higher to make it easier.',v:['sup']},
  {n:'Single-leg balance, operated leg, eyes closed',d:'2 × 30 s',why:'Use the version that is already part of your rehab.',v:['balance']}
 ];
-const EASY_BIKE={n:'Easy bike',d:'Optional',why:'Stay at conversational effort and use a duration you already tolerate.'};
+const EASY_BIKE={n:'Easy bike',d:'Conversational pace',why:'Finish with the bike at a duration you already tolerate. Keep the effort easy, especially after legs.'};
 
 const DAYS=[
  {k:'sat',name:'Sat',title:'Push',c:'var(--red)',sub:'Chest, shoulders, triceps',warm:1,
@@ -162,7 +163,7 @@ const DAYS=[
    {n:'Rear-delt fly',d:'3 × 15',v:['rdfly']},
    {n:'Hammer curl, light',d:'3 × 12',why:'Arm finisher. Elbow pain ≤ 3.',v:['hammer']},
    {n:'Reverse curl, EZ bar',d:'3 × 12',why:'Palms down. Use it only if this variation is already tolerated.',v:['rcurl']}],
-  fin:[]},
+  fin:[EASY_BIKE]},
  {k:'mon',name:'Mon',title:'Recovery',c:'var(--grey)',sub:'An easy walk or familiar mobility',rest:1},
  {k:'tue',name:'Tue',title:'Legs',c:'var(--yellow)',sub:'Lower-body strength, tendon loading and cleared landing practice',warm:1,
   rehab:[
@@ -177,7 +178,7 @@ const DAYS=[
    {n:'Romanian deadlift',d:'3 × 8',why:'Use a load you already tolerate.',v:['rdl']},
    {n:'Leg curl',d:'3 × 10–12',why:'Use the current hamstring progression.',v:['curl']},
    {n:'Single-leg calf raise',d:'3 × 15',v:['calf']}],
-  fin:[]},
+  fin:[EASY_BIKE]},
  {k:'wed',name:'Wed',title:'Chest/Back + Shoulders',c:'var(--black)',sub:'Upper body volume, shoulder focus',warm:1,
   rehab:[
    {n:'Cable external rotation with the arm out at 90°',d:'3 × 12',why:'Use the range already cleared. Keep the side-lying version if that is your current exercise.',v:['er90']},
@@ -191,12 +192,16 @@ const DAYS=[
    {n:'Rear-delt fly',d:'3 × 15',v:['rdfly']},
    {n:'Landmine press',d:'3 × 8 each',v:['landmine']}],
   fin:[EASY_BIKE]},
- {k:'thu',name:'Thu',title:'Run or bike',c:'var(--green)',sub:'Dedicated conditioning day, one day after mixed upper body',
+ {k:'thu',name:'Thu',title:'Run or bike',c:'var(--green)',sub:'90 min · 15 min warm-up · 45 min movement and rehab · 30 min cardio',
+  prep:[
+   {n:'Easy bike or walk',d:'Warm-up',why:'Ease into the session at an effort you already tolerate.'},
+   {n:'Familiar hip mobility',d:'Comfortable range',why:'Stay within your rehab limits.',v:['hips']}],
   rehab:[
-   {n:'Easy run or run/walk',d:'If cleared',why:'Repeat the last cleared, well-tolerated dose on a flat route. Build easy duration before adding pace.',v:['run','e3']},
-   {n:'Bike alternative',d:'Easy',why:'Use a tolerated bike session if clearance or your running baseline is unclear. This is the starting point for HYROX-style conditioning.'},
-   {n:'Familiar hip mobility',d:'Optional',why:'Keep the range comfortable and within your rehab limits.',v:['hips']}],
-  lifts:[],fin:[]},
+   {n:'Current rehab, easy core and controlled movement',d:'Include breaks',why:'Use familiar exercises at their usual dose. The time includes setup and rest. Finish this block early if you have done the planned work.'}],
+  lifts:[],
+  fin:[
+   {n:'Easy run or run/walk',d:'If cleared',why:'Repeat the last cleared, well-tolerated dose on a flat route. The cardio block includes walk breaks and an easy cooldown. Build easy duration before adding pace.',v:['run','e3']},
+   {n:'Bike alternative',d:'Conversational pace',why:'Use a tolerated bike session if clearance or your running baseline is unclear. This is the starting point for HYROX-style conditioning.'}]},
  {k:'fri',name:'Fri',title:'Rest',c:'var(--grey)',sub:'Jumaa, family time and rest',rest:1}
 ];
 const RECOVERY=[
@@ -222,13 +227,18 @@ nav.innerHTML=DAYS.map(d=>'<a href="#'+d.k+'" id="tab-'+d.k+'" class="'+(d.rest?
 const show=k=>{
  const d=DAYS.find(x=>x.k===k)||DAYS[0];
  for(const a of nav.children)a.setAttribute('aria-current',a.id==='tab-'+d.k?'true':'false');
- let h='<div class="dayhead"><span class="plate" style="--c:'+d.c+'"></span><h2>'+esc(d.name)+' · '+esc(d.title)+'</h2><p>'+esc(d.sub)+'</p></div>';
+ const timing=d.warm?' · 90 min · 15 min prep · 55 min strength and accessories · 20 min cardio':'';
+ let h='<div class="dayhead"><span class="plate" style="--c:'+d.c+'"></span><h2>'+esc(d.name)+' · '+esc(d.title)+'</h2><p>'+esc(d.sub+timing)+'</p></div>';
  if(d.rest)h+=block('Recovery','',RECOVERY);
  else{
-  if(d.warm)h+=block('Warm-up and rehab','use the exercises and dose already in your routine',WARM);
-  h+=block(d.warm?'Today\u2019s extra rehab':'The session',d.warm?'between warm-up and lifts':'',d.rehab);
-  h+=block('Main lifts','use the loads and ranges you already tolerate',d.lifts);
-  h+=block('Optional conditioning','',d.fin);
+  h+=block('Warm-up and rehab','15 min · select the prep you need today',d.warm?WARM:d.prep);
+  if(d.warm){
+   h+=block('Day-specific work','count this in the strength block',d.rehab);
+   h+=block('Main lifts','55 min including day-specific work and rest',d.lifts);
+  }else{
+   h+=block('Movement and rehab','45 min including breaks',d.rehab);
+  }
+  h+=block('Cardio finish',d.warm?'20 min reserved':'30 min reserved · choose one',d.fin);
  }
  const el=document.getElementById('day');
  el.innerHTML=h;
